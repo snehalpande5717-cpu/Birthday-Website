@@ -1,0 +1,224 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.hero {
+  min-height: 100vh;
+  background: #000;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Glass Card */
+
+.glass-card {
+  text-align: center;
+  padding: 40px;
+  border-radius: 25px;
+
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(255,255,255,0.15);
+
+  box-shadow:
+    0 0 20px rgba(255,215,0,0.2),
+    0 0 50px rgba(255,215,0,0.15);
+}
+
+/* Profile Image */
+
+.profile-img {
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  object-fit: cover;
+
+  border: 5px solid gold;
+
+  box-shadow:
+    0 0 25px gold,
+    0 0 50px gold,
+    0 0 80px gold;
+
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    box-shadow:
+      0 0 15px gold,
+      0 0 35px gold;
+  }
+
+  to {
+    box-shadow:
+      0 0 30px gold,
+      0 0 70px gold,
+      0 0 100px gold;
+  }
+}
+
+h1 {
+  margin-top: 30px;
+  color: gold;
+  font-size: 4rem;
+}
+
+h1 span {
+  color: #ffd700;
+}
+
+/* Typing Animation */
+
+.typing-container {
+  margin-top: 20px;
+}
+
+.typing {
+  font-size: 1.4rem;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 3px solid gold;
+
+  width: 0;
+  display: inline-block;
+
+  animation:
+    typing 5s steps(45, end) forwards,
+    blink .8s infinite;
+}
+
+@keyframes typing {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes blink {
+  50% {
+    border-color: transparent;
+  }
+}
+
+/* Music Button */
+
+.music-btn {
+  margin-top: 25px;
+
+  padding: 14px 30px;
+
+  background: gold;
+  color: black;
+
+  border: none;
+  border-radius: 50px;
+
+  font-size: 18px;
+  font-weight: bold;
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.music-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 20px gold;
+}
+
+/* Balloons */
+
+.balloon {
+  position: absolute;
+  font-size: 50px;
+  animation: float 8s infinite linear;
+}
+
+.balloon1 {
+  left: 10%;
+  animation-delay: 0s;
+}
+
+.balloon2 {
+  left: 25%;
+  animation-delay: 2s;
+}
+
+.balloon3 {
+  right: 20%;
+  animation-delay: 4s;
+}
+
+.balloon4 {
+  right: 10%;
+  animation-delay: 6s;
+}
+
+@keyframes float {
+  from {
+    transform: translateY(100vh);
+  }
+
+  to {
+    transform: translateY(-120vh);
+  }
+}
+
+/* Confetti */
+
+.confetti::before,
+.confetti::after {
+  content: "✨ 🎊 ✨ 🎉 ✨ 🎊 ✨";
+  position: absolute;
+  width: 100%;
+  text-align: center;
+  font-size: 30px;
+  animation: confettiMove 6s infinite linear;
+}
+
+.confetti::after {
+  top: 50%;
+}
+
+@keyframes confettiMove {
+  from {
+    transform: translateY(-100px);
+  }
+
+  to {
+    transform: translateY(100vh);
+  }
+}
+
+/* Scroll Indicator */
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 25px;
+
+  color: gold;
+  font-size: 1.2rem;
+
+  animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+  0%,100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(12px);
+  }
+}
